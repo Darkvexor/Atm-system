@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple ATM System</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="atm-container">
+    <h1>ATM Machine</h1>
+
+    <!-- Login Section -->
+    <div id="login-section" class="card">
+      <h2>Insert Card</h2>
+      <input type="password" id="pin-input" placeholder="Enter PIN">
+      <button onclick="login()">Login</button>
+      <p id="login-msg"></p>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="hidden">
+      <h2>Welcome</h2>
+      <p>Balance: $<span id="balance">0</span></p>
+
+      <div class="buttons">
+        <button onclick="showSection('withdraw-section')">Withdraw</button>
+        <button onclick="showSection('deposit-section')">Deposit</button>
+        <button onclick="showSection('transfer-section')">Transfer</button>
+        <button onclick="showSection('history-section')">History</button>
+        <button onclick="logout()">Logout</button>
+      </div>
+
+      <!-- Withdraw -->
+      <div id="withdraw-section" class="transaction hidden">
+        <h3>Withdraw Money</h3>
+        <input type="number" id="withdraw-amount" placeholder="Enter amount">
+        <button onclick="withdraw()">Withdraw</button>
+      </div>
+
+      <!-- Deposit -->
+      <div id="deposit-section" class="transaction hidden">
+        <h3>Deposit Money</h3>
+        <input type="number" id="deposit-amount" placeholder="Enter amount">
+        <button onclick="deposit()">Deposit</button>
+      </div>
+
+      <!-- Transfer -->
+      <div id="transfer-section" class="transaction hidden">
+        <h3>Transfer Money</h3>
+        <input type="text" id="transfer-to" placeholder="Enter Account Number">
+        <input type="number" id="transfer-amount" placeholder="Enter amount">
+        <button onclick="transfer()">Transfer</button>
+      </div>
+
+      <!-- History -->
+      <div id="history-section" class="transaction hidden">
+        <h3>Transaction History</h3>
+        <ul id="history-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
